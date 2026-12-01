@@ -1,0 +1,12 @@
+# Compiled executable
+src/main
+
+# macOS debug symbols
+src/main.dSYM/
+
+# Object files
+*.o
+*.obj
+
+# Other compiled output
+*.out

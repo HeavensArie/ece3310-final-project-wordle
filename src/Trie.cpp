@@ -1,10 +1,8 @@
-#include <array>
-#include <memory>
+#include <fstream>
+#include <iostream>
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include <set>
-#include <iostream>
 
 using namespace std;
 
@@ -88,5 +86,23 @@ class Trie {
             }
 
         }
-
+        void loadWordsFromFile(const string& fileName) {
+            ifstream inputFile(fileName);
+            if (!inputFile.is_open()) {
+                cout << "Could not open file.\n";
+                return;
+            }
+            string word;
+            int wordCount = 0;
+            while (inputFile >> word) {
+                if (word.length() == 5) {
+                    insertWord(word);
+                    wordCount++;
+                } else {
+                    cout << "Skipping invalid word: " << word << "\n";
+                }
+            }
+            inputFile.close(); 
+            cout << wordCount << " words loaded.\n";
+        }
 };
