@@ -6,8 +6,8 @@
 
 using namespace std;
 
-int main() {
-    array<char, 5> correctLetters{}; 
+int main () {
+    array<char, 5> correctLetters{};
     set<char> invalidLetters;
     array<set<char>, 5> invalidAtPosLetters;
 
@@ -18,9 +18,11 @@ int main() {
     trie.insertWord("hello");
     trie.insertWord("heros");
     trie.insertWord("messy");
-
     trie.printAllWords();
-    cout << "\n";
-
-    return 0;
+    correctLetters[0] = 'h';
+    invalidLetters.insert('r');
+    invalidAtPosLetters[3].insert('o');
+    cout << '\n';
+    trie.pruneTree(correctLetters, invalidLetters, invalidAtPosLetters);
+    trie.printValidWords();
 }
