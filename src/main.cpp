@@ -19,9 +19,40 @@ int main () {
     trie.insertWord("heros");
     trie.insertWord("messy");
     trie.printAllWords();
+
+    //Ask user for word, store green/yellow/grey (I hope I did this right -Kenneth)
+    string userGuess = "nothing";
+    cout << "\nEnter in your guessed word: ";
+    cin >> userGuess;
+    while (userGuess.length() != 5) {
+        cout << "Invalid String Length. Please enter a word with 5 letters: ";
+        cin >> userGuess;
+    }
+    char userGuessLetters[5];
+    copy(userGuess.begin(), userGuess.end(), userGuessLetters);
+    string letterColor = "grey";
+    for (int i = 0; i < 5; i++) {
+        cout << "Was '" << userGuessLetters[i] << "' green, yellow, or grey: ";
+        cin >> letterColor;
+        if (letterColor == "green") {
+            correctLetters[i] = userGuessLetters[i];
+        }
+        else if (letterColor == "yellow") {
+            invalidAtPosLetters[i].insert(userGuessLetters[i]);
+        }
+        else if (letterColor == "gray" || "grey") {
+            invalidLetters.insert(userGuessLetters[i]);
+        }
+        else {
+            cout << "Invalid String. Please enter a valid color: ";
+            i--;
+        }
+    }
+    /*
     correctLetters[0] = 'h';
     invalidLetters.insert('r');
     invalidAtPosLetters[3].insert('o');
+    */
     cout << '\n';
     trie.pruneTree(correctLetters, invalidLetters, invalidAtPosLetters);
     trie.printValidWords();
